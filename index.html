@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Arowarlin Suarez, junior full-stack web developer. Laravel, React, TypeScript and MySQL.">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:title" content="Arowarlin Suarez - Junior Full-Stack Developer">
+  <meta property="og:description" content="PHP, Laravel, React and TypeScript. Helpdesk case study, Mezzanine demo and CV.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/helpdesk-dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Arowarlin Suarez - Junior Full-Stack Developer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">Arowarlin Suarez</a>
+      <div class="nav-links">
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Available for remote work | Dominican Republic | UTC-4</p>
+        <h1 data-i18n="hero.title">Junior Full-Stack Web Developer</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">PHP, Laravel, React &amp; TypeScript</p>
+        <p class="hero-copy" data-i18n="hero.copy">
+          I build business web applications with tested Laravel APIs and React interfaces. My main project is a helpdesk
+          with role-based access, SLA tracking and 75 automated checks.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://github.com/Arowarlin/" target="_blank" rel="noopener" data-i18n="hero.github">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/arowarlin-suarez-4a7638440/" target="_blank" rel="noopener" data-i18n="hero.linkedin">LinkedIn</a>
+          <a class="btn" href="assets/CV_EN.pdf" target="_blank" rel="noopener" data-i18n="hero.cv">Download CV</a>
+        </div>
+        <p class="local-note" data-i18n="hero.note">Open to remote junior roles and freelance projects. Replies within 24 hours.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="code-card">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <pre><code>GET /api/v1/tickets
+Authorization: Bearer &lt;token&gt;
+
+200 OK
+{
+  "data": [
+    { "reference": "TKT-000014",
+      "status": "in_progress",
+      "sla": "on_track" }
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Verified metrics">
+      <div><strong>63</strong><span data-i18n="metrics.backend">backend tests</span></div>
+      <div><strong>7</strong><span data-i18n="metrics.frontend">frontend tests</span></div>
+      <div><strong>5</strong><span data-i18n="metrics.e2e">E2E flows</span></div>
+      <div><strong>0</strong><span data-i18n="metrics.audit">known dependency vulnerabilities</span></div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="projects.eyebrow">Selected work</p>
+        <h2 data-i18n="projects.title">Projects</h2>
+      </div>
+
+      <article class="project-card featured">
+        <div class="project-media">
+          <img src="assets/helpdesk-dashboard.png" alt="Helpdesk dashboard with ticket metrics and SLA status" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="project-top">
+            <h3>Helpdesk Ticket System</h3>
+            <span class="badge" data-i18n="projects.helpdesk.badge">Demo pending</span>
+          </div>
+          <p data-i18n="projects.helpdesk.copy">
+            Laravel 12 REST API and React 19 dashboard for support teams: role-based access, ticket workflow,
+            SLA tracking, internal notes, audit trail and an admin area.
+          </p>
+          <ul class="tags" aria-label="Technologies">
+            <li>Laravel 12</li><li>React 19</li><li>TypeScript</li><li>MySQL</li><li>Sanctum</li><li>Playwright</li><li>GitHub Actions</li>
+          </ul>
+          <ul class="evidence">
+            <li data-i18n="projects.helpdesk.e1">63 backend tests / 240 assertions</li>
+            <li data-i18n="projects.helpdesk.e2">7 frontend tests + 5 Playwright E2E flows</li>
+            <li data-i18n="projects.helpdesk.e3">Typecheck, lint, build and dependency audits pass</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/Arowarlin/helpdesk-ticket-system" target="_blank" rel="noopener" data-i18n="projects.code">View code</a>
+            <a href="case-study.html" data-i18n="projects.caseStudy">Case study</a>
+            <span class="muted" data-i18n="projects.helpdesk.note">Public demo not deployed yet.</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-body">
+            <div class="project-top">
+              <h3>Mezzanine</h3>
+              <span class="badge live" data-i18n="projects.mezzanine.badge">Live demo</span>
+            </div>
+            <p data-i18n="projects.mezzanine.copy">
+              Restaurant website and admin demo with menu, gallery, reservations, demo ordering and a protected
+              admin panel. Documented as an unofficial concept/demo, not a client project.
+            </p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Express</li><li>MariaDB</li></ul>
+            <div class="project-links">
+              <a href="https://arowarlin.github.io/mezzanine/" target="_blank" rel="noopener" data-i18n="projects.demo">Live demo</a>
+              <a href="https://github.com/Arowarlin/mezzanine" target="_blank" rel="noopener" data-i18n="projects.code">View code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-body">
+            <div class="project-top">
+              <h3 data-i18n="projects.quote.title">Sistema de Cotización</h3>
+              <span class="badge" data-i18n="projects.quote.badge">Docs pending</span>
+            </div>
+            <p data-i18n="projects.quote.copy">
+              Offline quotation system with IndexedDB, automatic calculations, PDF generation, search and local
+              history. Demonstrates business logic, persistence and client-side UX.
+            </p>
+            <ul class="tags"><li>JavaScript</li><li>IndexedDB</li><li>PDF</li><li>HTML/CSS</li></ul>
+            <div class="project-links">
+              <a href="https://github.com/Arowarlin/sistema-de-cotizacion" target="_blank" rel="noopener" data-i18n="projects.code">View code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="skills.eyebrow">What I work with</p>
+        <h2 data-i18n="skills.title">Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3 data-i18n="skills.backend">Backend</h3>
+          <p>PHP, Laravel 12, Sanctum, REST APIs, MySQL, MariaDB, SQLite, PHPUnit</p>
+        </div>
+        <div class="skill-group">
+          <h3 data-i18n="skills.frontend">Frontend</h3>
+          <p>React 19, TypeScript, JavaScript, Vite, Tailwind CSS, HTML, CSS</p>
+        </div>
+        <div class="skill-group">
+          <h3 data-i18n="skills.quality">Quality</h3>
+          <p>Vitest, Testing Library, Playwright, GitHub Actions, code review, documentation</p>
+        </div>
+        <div class="skill-group">
+          <h3 data-i18n="skills.tools">Tools</h3>
+          <p>Git, GitHub, Composer, npm, Postman, Docker (learning; Compose prepared, not executed)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section two-col" id="experience">
+      <div>
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="exp.eyebrow">Background</p>
+          <h2 data-i18n="exp.title">Experience</h2>
+        </div>
+        <article class="timeline-item">
+          <h3 data-i18n="exp.role">User Support &amp; Technical Assistance</h3>
+          <p class="meta">Universidad Autónoma de Santo Domingo (UASD) | <span data-i18n="exp.dates">January 2022 - May 2025</span></p>
+          <ul>
+            <li data-i18n="exp.b1">Provided technical support to students, faculty and staff.</li>
+            <li data-i18n="exp.b2">Diagnosed hardware/software issues and documented incidents.</li>
+            <li data-i18n="exp.b3">Guided non-technical users through solutions.</li>
+          </ul>
+        </article>
+      </div>
+      <div>
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="edu.eyebrow">Learning</p>
+          <h2 data-i18n="edu.title">Education</h2>
+        </div>
+        <article class="timeline-item">
+          <h3 data-i18n="edu.degree">Licenciatura en Informática (Computer Science)</h3>
+          <p class="meta">UASD | <span data-i18n="edu.expected">Graduated December 2026</span></p>
+          <h3 data-i18n="edu.tech">Técnico en Computación</h3>
+          <p class="meta">INFOTEP</p>
+          <h3 data-i18n="edu.english">English Program</h3>
+          <p class="meta">Dominico Americano | <span data-i18n="edu.level">Intermediate-high</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div>
+        <p class="eyebrow" data-i18n="contact.eyebrow">Let's talk</p>
+        <h2 data-i18n="contact.title">Contact</h2>
+        <p data-i18n="contact.copy">
+          Open to remote junior full-stack, backend, frontend, application support and QA automation roles, as well as
+          paid fixed-scope freelance projects. I work in Spanish and English, UTC-4.
+        </p>
+      </div>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:arowarlin.suarez.dev@gmail.com" data-i18n="contact.email">Email</a>
+        <a class="btn" href="https://github.com/Arowarlin/" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/arowarlin-suarez-4a7638440/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="assets/CV_EN.pdf" target="_blank" rel="noopener" data-i18n="contact.cv">CV (PDF)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.note">Portfolio published on GitHub Pages. Data verified on 2026-12-11. No client work, testimonials or revenue is claimed.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

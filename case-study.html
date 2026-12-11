@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Case study of a Laravel 12 + React 19 helpdesk with RBAC, SLA tracking and automated tests.">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:title" content="Helpdesk Ticket System - Case Study">
+  <meta property="og:description" content="Laravel 12, React 19, TypeScript, MySQL, RBAC, SLA and 75 automated checks.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="assets/helpdesk-dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Helpdesk Ticket System - Case Study | Arowarlin Suarez</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Arowarlin Suarez</a>
+      <div class="nav-links">
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="assets/CV_EN.pdf" target="_blank" rel="noopener">CV</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="case-study" id="main">
+    <a class="back" href="index.html">← Back to portfolio</a>
+    <p class="eyebrow">Case study</p>
+    <h1>Helpdesk Ticket System</h1>
+    <p class="lede">A Laravel 12 API and React 19 dashboard for support teams, built as a personal portfolio project with role-based access, SLA tracking, workflow rules and automated tests.</p>
+    <p class="meta">Type: personal/open-source portfolio project (not client work) · Stack: Laravel 12, React 19, TypeScript, MySQL, Sanctum · Verified locally on 2026-12-08 · Public demo not deployed yet.</p>
+
+    <div class="callout">
+      <strong>Resumen en español.</strong> Sistema de helpdesk con API Laravel 12 y dashboard React 19: roles, SLA,
+      workflow, notas internas, auditoría y pruebas. Verificado localmente: 63 pruebas backend, 7 frontend, 5 flujos E2E,
+      typecheck, lint, build y auditorías. No es un proyecto de cliente y aún no tiene demo pública.
+    </div>
+
+    <h2>1. Problem</h2>
+    <p>Small support teams often manage tickets in email, spreadsheets or chat. That makes it hard to know which tickets are late, who can see or change them, which replies are internal, and what happened over time.</p>
+    <ul>
+      <li>No reliable SLA visibility.</li>
+      <li>Weak role separation between requesters, agents and administrators.</li>
+      <li>No audit trail for ticket changes.</li>
+      <li>No single view of response and resolution performance.</li>
+    </ul>
+
+    <h2>2. Users and roles</h2>
+    <table>
+      <thead><tr><th>Role</th><th>Capabilities</th></tr></thead>
+      <tbody>
+        <tr><td>Administrator</td><td>Manage users, categories and SLA policies; view all tickets; delete tickets.</td></tr>
+        <tr><td>Support agent</td><td>Work the queue, assign tickets, change priority/status, reply and add internal notes.</td></tr>
+        <tr><td>Requester</td><td>Create tickets, see only their own tickets, reply and close/reopen when allowed.</td></tr>
+      </tbody>
+    </table>
+    <p>Authorization is enforced server-side with policies and role middleware. Requesters cannot see internal notes or other requesters' tickets.</p>
+
+    <h2>3. Features</h2>
+    <ul>
+      <li>Ticket lifecycle: create, triage, assign, reply, resolve, close and reopen.</li>
+      <li>Human-readable references such as <code>TKT-000014</code>.</li>
+      <li>Priority-based SLA policies with response and resolution targets.</li>
+      <li>Live SLA states: on track, at risk, breached, met.</li>
+      <li>Public replies vs internal notes; internal notes do not count as first response.</li>
+      <li>Audit trail for creation, assignment, priority, status and comments.</li>
+      <li>Dashboard with open/at-risk/breached counts, SLA compliance, averages, 14-day volume, queue and priority breakdowns.</li>
+      <li>Search, filters, pagination and a versioned REST API with OpenAPI/Swagger.</li>
+    </ul>
+
+    <h2>4. Architecture</h2>
+    <div class="callout">
+      <code>React SPA → Bearer token → Laravel API /api/v1 → Sanctum + policies → workflow/SLA services → MySQL (SQLite in tests)</code>
+    </div>
+    <p>The backend uses thin controllers, FormRequests, services, policies, API resources and Eloquent models. The frontend is a decoupled SPA using TanStack Query, React Hook Form and Zod.</p>
+
+    <h2>5. Quality and verification</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Backend tests</td><td><strong>63 passed / 240 assertions</strong></td></tr>
+        <tr><td>Frontend tests</td><td><strong>7 passed</strong></td></tr>
+        <tr><td>Playwright E2E</td><td><strong>5 passed</strong> (login, create ticket, start work + reply, RBAC, demo password)</td></tr>
+        <tr><td>Typecheck</td><td>Passed</td></tr>
+        <tr><td>ESLint</td><td>0 warnings</td></tr>
+        <tr><td>Production build</td><td>Passed</td></tr>
+        <tr><td>Composer audit</td><td>0 advisories</td></tr>
+        <tr><td>npm audit</td><td>0 vulnerabilities</td></tr>
+        <tr><td>CI</td><td>PHP 8.2/8.3/8.4; Node 22; Playwright Chromium</td></tr>
+      </tbody>
+    </table>
+    <p><img src="assets/helpdesk-dashboard.png" alt="Helpdesk dashboard with SLA metrics and ticket charts" loading="lazy"></p>
+
+    <h2>6. Security considerations</h2>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Strengths</h3>
+        <ul>
+          <li>Server-side RBAC and policies.</li>
+          <li>Password hashing and login rate limiting.</li>
+          <li>Sanctum tokens stored hashed.</li>
+          <li>Configurable token expiry (7 days by default).</li>
+          <li>CORS allowlist; no credentials.</li>
+          <li>No tracked <code>.env</code> or secrets.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Trade-offs</h3>
+        <ul>
+          <li>Bearer token in <code>localStorage</code> (XSS risk).</li>
+          <li>Demo admin account is powerful; hide it publicly.</li>
+          <li>Default demo password must be changed.</li>
+          <li>HTTPS, CSP and headers are host responsibilities.</li>
+          <li>No backup/restore process yet.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>7. Limitations</h2>
+    <ul>
+      <li>No email ingestion or notifications.</li>
+      <li>Single-tenant only; no multi-tenant mode.</li>
+      <li>No file attachments or billing.</li>
+      <li>Public demo not deployed.</li>
+      <li>Docker Compose prepared but not executed (Docker not installed).</li>
+      <li>Token in localStorage; acceptable for a local demo, not ideal for production.</li>
+    </ul>
+
+    <h2>8. Links</h2>
+    <ul>
+      <li><a href="https://github.com/Arowarlin/helpdesk-ticket-system" target="_blank" rel="noopener">Repository</a></li>
+      <li><a href="index.html">Back to portfolio</a></li>
+    </ul>
+    <p class="meta">Internal audit documents are kept in the private project workspace and are available on request during an interview.</p>
+
+    <div class="callout">
+      <strong>Honesty note.</strong> This is a personal portfolio project. It is not a client engagement and it has no
+      production users. The test counts above were verified locally on 2026-12-08; Docker and the public demo were not.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Case study. <a href="index.html">Back to portfolio</a>.</p>
+  </footer>
+</body>
+</html>
