@@ -32,12 +32,13 @@
     <p class="eyebrow">Case study</p>
     <h1>Helpdesk Ticket System</h1>
     <p class="lede">A Laravel 12 API and React 19 dashboard for support teams, built as a personal portfolio project with role-based access, SLA tracking, workflow rules and automated tests.</p>
-    <p class="meta">Type: personal/open-source portfolio project (not client work) · Stack: Laravel 12, React 19, TypeScript, MySQL, Sanctum · Verified locally on 2026-12-08 · Public demo not deployed yet.</p>
+    <p class="meta">Type: personal/open-source portfolio project (not client work) · Stack: Laravel 12, React 19, TypeScript, MySQL, Sanctum · Verified locally on 2026-12-08 · Live demo: <a href="https://helpdesk-web-hcnv.onrender.com" target="_blank" rel="noopener">helpdesk-web-hcnv.onrender.com</a></p>
 
     <div class="callout">
       <strong>Resumen en español.</strong> Sistema de helpdesk con API Laravel 12 y dashboard React 19: roles, SLA,
       workflow, notas internas, auditoría y pruebas. Verificado localmente: 63 pruebas backend, 7 frontend, 5 flujos E2E,
-      typecheck, lint, build y auditorías. No es un proyecto de cliente y aún no tiene demo pública.
+      typecheck, lint, build y auditorías. No es un proyecto de cliente y la demo pública está en vivo
+      (<a href="https://helpdesk-web-hcnv.onrender.com" target="_blank" rel="noopener">helpdesk-web-hcnv.onrender.com</a>).
     </div>
 
     <h2>1. Problem</h2>
@@ -125,8 +126,8 @@
       <li>No email ingestion or notifications.</li>
       <li>Single-tenant only; no multi-tenant mode.</li>
       <li>No file attachments or billing.</li>
-      <li>Public demo not deployed.</li>
-      <li>Docker Compose prepared but not executed (Docker not installed).</li>
+      <li>Public demo runs on Render's free tier: it sleeps after 15 minutes idle and the database is recreated on every boot.</li>
+      <li>Docker Compose prepared locally; the public demo runs the backend image on Render.</li>
       <li>Token in localStorage; acceptable for a local demo, not ideal for production.</li>
     </ul>
 
